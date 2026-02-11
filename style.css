@@ -1,0 +1,357 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    body {
+    height: 100vh;
+    background: linear-gradient(135deg, #191818, #101010);
+    display: flex;
+    justify-content: flex-end; /* push content to right */
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    
+}
+
+}
+
+/* ❤️ HEART BACKGROUND ❤️ */
+.heart-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.heart-container span {
+    position: absolute;
+    bottom: -40px;
+    animation: floatUp linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-120vh);
+    }
+}
+
+
+.container {
+    position: fixed;
+    top: 50%;
+    left: 40vw;              /* controls how far from right edge */
+    transform: translateY(-50%);
+    
+    z-index: 2;
+    background: #ffe6eb;
+    padding: 35px 45px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    max-width: 340px;
+}
+
+
+
+h1 {
+    color: #b0004d;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #80002a;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    position: relative;
+    height: 60px;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 26px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.0);
+}
+
+#no {
+    background: white;
+    color: #333;
+    position: relative;
+    will-change: transform;
+    transition: transform 0.2s ease-out;
+    left: 140px;
+}
+
+.quote {
+    font-size: 13px;
+    color: #6b0033;
+    font-style: italic;
+}
+/* ❤️ MULTIPLE FLOATING HEARTS ❤️ */
+.hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hearts span {
+    position: absolute;
+    bottom: -50px;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.7;
+}
+
+/* Random positions, sizes & speeds */
+.hearts span:nth-child(1)  { left: 5%;  font-size: 20px; animation-duration: 12s; }
+.hearts span:nth-child(2)  { left: 15%; font-size: 28px; animation-duration: 9s; }
+.hearts span:nth-child(3)  { left: 25%; font-size: 18px; animation-duration: 14s; }
+.hearts span:nth-child(4)  { left: 35%; font-size: 32px; animation-duration: 10s; }
+.hearts span:nth-child(5)  { left: 45%; font-size: 22px; animation-duration: 13s; }
+.hearts span:nth-child(6)  { left: 55%; font-size: 26px; animation-duration: 11s; }
+.hearts span:nth-child(7)  { left: 65%; font-size: 30px; animation-duration: 15s; }
+.hearts span:nth-child(8)  { left: 75%; font-size: 24px; animation-duration: 9s; }
+.hearts span:nth-child(9)  { left: 85%; font-size: 34px; animation-duration: 12s; }
+.hearts span:nth-child(10) { left: 95%; font-size: 20px; animation-duration: 14s; }
+.hearts span:nth-child(11) { left: 50%; font-size: 36px; animation-duration: 16s; }
+.hearts span:nth-child(12) { left: 30%; font-size: 22px; animation-duration: 10s; }
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-120vh);
+    }
+}
+
+/* Ensure card stays above hearts */
+.container {
+    position: relative;
+    z-index: 2;
+}
+/* 🌳 HEART TREE – LANDING PAGE ONLY */
+#treeCanvas {
+    position: fixed;
+    bottom: 0;
+    left: 10vw;           /* LEFT SIDE placement */
+    width: 420px;
+    height: 520px;
+    z-index: 0;
+    pointer-events: none;
+}
+/* 🌙 DARK THEME BACKGROUND – FORCE OVERRIDE */
+body {
+    background: radial-gradient(circle at top, #1b1f3b, #0b0f1a 75%) !important;
+}
+
+
+#no {
+    position: absolute; /* allows movement inside viewport */
+}
+/* 💖 YES PAGE */
+.yes-page {
+    height: 100vh;
+    width: 100vw;
+
+    /* 🌸 FULL BACKGROUND IMAGE */
+    background-image: url("bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Optional: soft romantic overlay */
+    position: relative;
+}
+.yes-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 192, 203, 0.25); /* soft pink */
+    z-index: 0;
+}
+
+.yes-content {
+    text-align: center;
+    color: white;
+    z-index: 20; /* Keep text above floating photos */
+    background: rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 30px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 40px rgba(255, 77, 109, 0.2);
+}
+
+.yes-content h1 {
+    font-size: 3.5rem;
+    color: #ff4d6d;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+}
+
+.yes-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.yes-content p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* 💕 Floating hearts */
+.yes-hearts span {
+    position: fixed;
+    bottom: -40px;
+    font-size: 24px;
+    animation: floatUpYes 8s linear infinite;
+    opacity: 0.8;
+}
+
+.yes-hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.yes-hearts span:nth-child(2) { left: 25%; animation-delay: 2s; }
+.yes-hearts span:nth-child(3) { left: 40%; animation-delay: 4s; }
+.yes-hearts span:nth-child(4) { left: 55%; animation-delay: 1s; }
+.yes-hearts span:nth-child(5) { left: 70%; animation-delay: 3s; }
+.yes-hearts span:nth-child(6) { left: 85%; animation-delay: 5s; }
+
+@keyframes floatUpYes {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-120vh);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* 💕 ROMANTIC PHOTO FLOAT – YES PAGE ONLY */
+/* 💕 SMALL FLOATING LOVE BOXES */
+.yes-page .love-pic {
+    position: fixed;
+    width: 110px;
+    height: 150px;
+    object-fit: cover;
+
+    background: #fff;
+    padding: 2px 2px 6%;
+    border-radius: 1px;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.25),
+        0 0 20px rgba(255, 120, 180, 0.25);
+
+    animation: floatPolaroid 7s ease-in-out infinite;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 🎀 Ribbon on top of image */
+.yes-page .love-pic::after {
+    content: "💖";
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+}
+
+/* 💫 Floating animation */
+@keyframes floatPolaroid {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+/* 📍 POSITIONS (small floating boxes) */
+/* 📍 ARRANGEMENT AROUND SCREEN */
+
+/* Left side */
+.yes-page img.love-pic:nth-of-type(1) {
+    top: 5%;
+    left: 6%;
+    rotate: -6deg;
+}
+
+/* Bottom-left */
+.yes-page img.love-pic:nth-of-type(2) {
+    bottom: 2%;
+    left: 1%;
+    rotate: 5deg;
+}
+
+/* Top-right */
+.yes-page img.love-pic:nth-of-type(3) {
+    top: 15%;
+    right: 8%;
+    rotate: 6deg;
+}
+
+/* Bottom-right */
+.yes-page img.love-pic:nth-of-type(4) {
+    bottom: 14%;
+    right: 10%;
+    rotate: -5deg;
+}
+
+/* Top-center (slightly offset) */
+.yes-page img.love-pic:nth-of-type(5) {
+    top: 6%;
+    left: 5%;
+    transform: translateX(-5%) rotate(-3deg);
+}
+
+/* 🧡 KEEP TEXT ABOVE POLAROIDS */
+.yes-page .yes-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+}
+/* 📱 Mobile friendly */
+@media (max-width: 600px) {
+    .yes-page .love-pic {
+        width: 95px;
+        height: 130px;
+    }
+}
+
+
+
